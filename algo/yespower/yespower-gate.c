@@ -84,7 +84,8 @@ int scanhash_yespower( struct work *work, uint32_t max_nonce,
           be32enc( pdata+19, n );
           submit_solution( work, vhash, mythr );
       }
-      endiandata[19] = ++n;
+      n++;
+      memcpy(bigbuf+76, &n, 4);
    } while ( n < last_nonce && !work_restart[thr_id].restart );
    *hashes_done = n - first_nonce;
    pdata[19] = n;
